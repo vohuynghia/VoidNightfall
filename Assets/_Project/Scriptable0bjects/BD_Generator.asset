@@ -28,6 +28,10 @@ MonoBehaviour:
   FireRate: 0
   Range: 0
   EnergyUpkeep: 0
-  Prefab: {fileID: 5568129290318463566, guid: f52344cd6cddc504e94a382ca6ea2cf8, type: 3}
+  Prefab: {fileID: 919132149155446097, guid: 4cb46155d4cff2d4387da1bc701968e7, type: 3}
   _energyProduction: 30
   _powerRadius: 8
+  RequiresDeposit: 0
+  TargetResourceType: 2
+  MiningRatePerSecond: 15
+  EnergyStorageCapacity: 0
