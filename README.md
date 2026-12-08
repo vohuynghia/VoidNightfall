@@ -1,8 +1,8 @@
 # VoidNightfall — 3D Base-Building Action Mech Shooter
 
-![Unity](https://img.shields.io/badge/Unity-6000.4.1f1_(URP)-000000?style=flat-square&logo=unity)
+![Unity](https://img.shields.io/badge/Unity-6000.4.1f1_URP-000000?style=flat-square&logo=unity)
 ![C#](https://img.shields.io/badge/Language-C%23_12-239120?style=flat-square&logo=csharp)
-![Blender](https://img.shields.io/badge/3D_Automation-Blender_5.1.2_(bpy)-F5792A?style=flat-square&logo=blender)
+![Blender](https://img.shields.io/badge/3D_Automation-Blender_5.1.2_bpy-F5792A?style=flat-square&logo=blender)
 ![Platform](https://img.shields.io/badge/Platform-Windows_PC-0078D6?style=flat-square&logo=windows)
 ![Release](https://img.shields.io/badge/Thesis_Release-v1.0.0--thesis-blue?style=flat-square)
 
