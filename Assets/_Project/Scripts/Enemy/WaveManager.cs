@@ -22,6 +22,9 @@ public class WaveManager : MonoBehaviour
 	public int CurrentWave { get; private set; } = 0;
 	public bool IsWaveActive { get; private set; } = false;
 	public float TimeUntilNextWave { get; private set; }
+	public float TimeBetweenWaves => _timeBetweenWaves;
+	public int EnemiesAlive => _enemiesAlive;
+	public int TotalEnemiesInWave { get; private set; }
 
 	private int _enemiesAlive = 0;
 
@@ -69,6 +72,7 @@ public class WaveManager : MonoBehaviour
 		// Số enemy tăng theo wave
 		int enemyCount = _baseEnemyCount + (CurrentWave - 1) * 3;
 		_enemiesAlive = enemyCount;
+		TotalEnemiesInWave = enemyCount;
 
 		EventBus.Publish(new WaveStartedEvent
 		{
