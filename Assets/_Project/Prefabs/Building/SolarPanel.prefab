@@ -1,0 +1,171 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &4180692900107553216
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 4cb46155d4cff2d4387da1bc701968e7, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 14.75
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4cb46155d4cff2d4387da1bc701968e7, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4cb46155d4cff2d4387da1bc701968e7, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -16.89
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4cb46155d4cff2d4387da1bc701968e7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4cb46155d4cff2d4387da1bc701968e7, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4cb46155d4cff2d4387da1bc701968e7, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4cb46155d4cff2d4387da1bc701968e7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4cb46155d4cff2d4387da1bc701968e7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4cb46155d4cff2d4387da1bc701968e7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4cb46155d4cff2d4387da1bc701968e7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 4cb46155d4cff2d4387da1bc701968e7, type: 3}
+      propertyPath: m_Name
+      value: SolarPanel
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4cb46155d4cff2d4387da1bc701968e7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6262473959080468544}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4cb46155d4cff2d4387da1bc701968e7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1482187785465724440}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4cb46155d4cff2d4387da1bc701968e7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 852434115490051925}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4cb46155d4cff2d4387da1bc701968e7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5976832964231345682}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4cb46155d4cff2d4387da1bc701968e7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3840957270792765481}
+  m_SourcePrefab: {fileID: 100100000, guid: 4cb46155d4cff2d4387da1bc701968e7, type: 3}
+--- !u!1 &3946745208538248337 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 4cb46155d4cff2d4387da1bc701968e7, type: 3}
+  m_PrefabInstance: {fileID: 4180692900107553216}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6262473959080468544
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3946745208538248337}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d6747bff70b6db438007b3a88c37d1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlacedBuildingInfo
+  _data: {fileID: 0}
+  _gridPosition: {x: 0, y: 0, z: 0}
+--- !u!114 &1482187785465724440
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3946745208538248337}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00ab9bffc4aa6b049be61ffa6910d255, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BuildingLifecycle
+  _hologramMaterial: {fileID: 0}
+  _ruinedColor: {r: 0.2, g: 0.2, b: 0.2, a: 1}
+  _ruinedFireVfxPrefab: {fileID: 0}
+  _noPowerPrefab: {fileID: 0}
+  _iconHeightOffset: 2.5
+  _startActive: 0
+--- !u!114 &852434115490051925
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3946745208538248337}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff597f3859d7f474489ff1ff706cc864, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnergyNode
+  _connectionRange: 8
+  _beamHeightOffset: 1.2
+  _energyBeamMaterial: {fileID: 0}
+  _beamWidth: 0.08
+  _beamColor: {r: 0, g: 0.85, b: 1, a: 0.9}
+--- !u!65 &5976832964231345682
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3946745208538248337}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3.5471532, y: 4.051605, z: 3.5471535}
+  m_Center: {x: 0, y: 2.0258026, z: 0.000000059604645}
+--- !u!114 &3840957270792765481
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3946745208538248337}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b46e9fca9016af84f889060a91aed5ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthSystem
+  _maxHealth: 100
+  OnHealthChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  OnDamaged:
+    m_PersistentCalls:
+      m_Calls: []
+  OnDeath:
+    m_PersistentCalls:
+      m_Calls: []

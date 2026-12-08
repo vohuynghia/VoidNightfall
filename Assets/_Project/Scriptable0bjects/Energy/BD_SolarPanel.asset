@@ -10,24 +10,28 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3701c2fa3ae4e604ba7015977f35a073, type: 3}
-  m_Name: BD_EnergyConnector
+  m_Name: BD_SolarPanel
   m_EditorClassIdentifier: Assembly-CSharp::BuildingData
-  BuildingName: ConnectEnergy
-  Description: 
+  BuildingName: Solar Panel
+  Description: Generate energy for the entire base using solar power.
   Icon: {fileID: 0}
   Category: 1
-  Width: 1
-  Height: 1
-  CarboniumCost: 5
+  Width: 2
+  Height: 2
+  CarboniumCost: 30
   MetalCost: 0
   EnergyCost: 0
   Requirement: None
-  Health: 100
-  BuildTime: 3
+  Health: 250
+  BuildTime: 10
   Damage: 0
   FireRate: 0
   Range: 0
   EnergyUpkeep: 0
-  Prefab: {fileID: 3549881194242096171, guid: 8c3791f39f6452e488d51649d31153b6, type: 3}
-  _energyProduction: 0
+  Prefab: {fileID: 3946745208538248337, guid: 64388a1a32ed68d44a01be38493971f2, type: 3}
+  _energyProduction: 20
   _powerRadius: 8
+  RequiresDeposit: 0
+  TargetResourceType: 2
+  MiningRatePerSecond: 15
+  EnergyStorageCapacity: 0

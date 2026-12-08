@@ -118,9 +118,14 @@ public class PowerGridManager : MonoBehaviour
 
 			if (data.EnergyProduction > 0)
 			{
-				TotalProduction += data.EnergyProduction;
-				if (b.TryGetComponent<EnergyNode>(out var node))
-					powerSources.Add(node);
+				// Nếu công trình dùng nhiên liệu (CarboniumPowerGen) và đã hết nhiên liệu -> không phát điện
+				bool isProducing = !b.TryGetComponent<FuelPowerGenerator>(out var fuelGen) || fuelGen.HasFuel;
+				if (isProducing)
+				{
+					TotalProduction += data.EnergyProduction;
+					if (b.TryGetComponent<EnergyNode>(out var node))
+						powerSources.Add(node);
+				}
 			}
 
 			if (data.EnergyUpkeep > 0)
@@ -128,7 +133,7 @@ public class PowerGridManager : MonoBehaviour
 
 			// Cộng dồn dung lượng Pin nếu công trình là trạm lưu trữ điện
 			// (Mở comment dòng dưới sau khi thêm biến EnergyStorageCapacity vào BuildingData)
-			// if (data.EnergyStorageCapacity > 0) MaxEnergyStorage += data.EnergyStorageCapacity;
+			if (data.EnergyStorageCapacity > 0) MaxEnergyStorage += data.EnergyStorageCapacity;
 		}
 
 		CurrentStoredEnergy = Mathf.Clamp(CurrentStoredEnergy, 0f, MaxEnergyStorage);
