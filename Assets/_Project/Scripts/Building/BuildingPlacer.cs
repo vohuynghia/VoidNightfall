@@ -704,7 +704,10 @@ public class BuildingPlacer : MonoBehaviour
 
 		if (BuildingToolbarManager.Instance != null)
 			BuildingToolbarManager.Instance.Deselect();
+		if (BuildingInfoPanel.Instance != null)
+			BuildingInfoPanel.Instance.Hide();
 		if (_gridVisualizer != null) _gridVisualizer.Hide();
+	
 	}
 
 	public void CancelPlacement()

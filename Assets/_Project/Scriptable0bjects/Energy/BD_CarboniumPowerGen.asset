@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BuildingData
   BuildingName: Carbonium Power Gen
   Description: 'Generate energy for the entire base from carbonium. '
-  Icon: {fileID: 0}
+  Icon: {fileID: 21300000, guid: a0366dce99f0c674e9b1fbbd13f3f469, type: 3}
   Category: 1
   Width: 3
   Height: 3
@@ -35,3 +35,5 @@ MonoBehaviour:
   TargetResourceType: 2
   MiningRatePerSecond: 15
   EnergyStorageCapacity: 0
+  CarboniumStorageCapacity: 0
+  MetalStorageCapacity: 0

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BuildingData
   BuildingName: Carbonium Extractor
   Description: Automatic carbonium collection over time.
-  Icon: {fileID: 0}
+  Icon: {fileID: 21300000, guid: 1acced1380457334c87239d4cd009be7, type: 3}
   Category: 3
   Width: 1
   Height: 1
@@ -35,3 +35,5 @@ MonoBehaviour:
   TargetResourceType: 2
   MiningRatePerSecond: 1
   EnergyStorageCapacity: 0
+  CarboniumStorageCapacity: 0
+  MetalStorageCapacity: 0

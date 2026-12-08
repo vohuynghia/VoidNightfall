@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BuildingData
   BuildingName: MainBase
   Description: Command Center
-  Icon: {fileID: 0}
+  Icon: {fileID: 21300000, guid: 55ce66e4e6d24cb469599b4220b19842, type: 3}
   Category: 0
   Width: 4
   Height: 4

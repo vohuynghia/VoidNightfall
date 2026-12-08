@@ -12,14 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3701c2fa3ae4e604ba7015977f35a073, type: 3}
   m_Name: BD_MetalStorage
   m_EditorClassIdentifier: Assembly-CSharp::BuildingData
-  BuildingName: Carbonium Storage
-  Description: Increase carbonium storage capacity
-  Icon: {fileID: 0}
+  BuildingName: Metal Storage
+  Description: Increase metal storage capacity
+  Icon: {fileID: 21300000, guid: 0f0c586bdf5f4264bbd28205ee94b979, type: 3}
   Category: 3
   Width: 2
   Height: 2
-  CarboniumCost: 100
-  MetalCost: 0
+  CarboniumCost: 0
+  MetalCost: 100
   EnergyCost: 0
   Requirement: None
   Health: 1000
@@ -28,12 +28,12 @@ MonoBehaviour:
   FireRate: 0
   Range: 0
   EnergyUpkeep: 0
-  Prefab: {fileID: 6884664364373164923, guid: 9e860f3d1d4d73c40a68143b0a5d8a1d, type: 3}
+  Prefab: {fileID: 1912221850777345822, guid: edf68294605786b4ba9f0d596b143f3d, type: 3}
   _energyProduction: 0
   _powerRadius: 0
   RequiresDeposit: 0
   TargetResourceType: 2
   MiningRatePerSecond: 15
   EnergyStorageCapacity: 0
-  CarboniumStorageCapacity: 0
+  CarboniumStorageCapacity: 200
   MetalStorageCapacity: 0
