@@ -13,16 +13,16 @@ MonoBehaviour:
   m_Name: BD_MainBase
   m_EditorClassIdentifier: Assembly-CSharp::BuildingData
   BuildingName: MainBase
-  Description: 
+  Description: Command Center
   Icon: {fileID: 0}
   Category: 0
-  Width: 1
-  Height: 1
+  Width: 4
+  Height: 4
   CarboniumCost: 0
   MetalCost: 0
   EnergyCost: 0
   Requirement: None
-  Health: 1500
+  Health: 5000
   BuildTime: 5
   Damage: 0
   FireRate: 0
@@ -35,3 +35,5 @@ MonoBehaviour:
   TargetResourceType: 2
   MiningRatePerSecond: 0
   EnergyStorageCapacity: 0
+  CarboniumStorageCapacity: 0
+  MetalStorageCapacity: 0

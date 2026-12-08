@@ -24,8 +24,15 @@ MonoBehaviour:
   EnergyCost: 0
   Requirement: None
   Health: 100
+  BuildTime: 5
   Damage: 0
   FireRate: 0
   Range: 0
   EnergyUpkeep: 0
-  Prefab: {fileID: 4420410617318758294, guid: 584f119207e6ea946bd745eaa4f9b2cd, type: 3}
+  Prefab: {fileID: 7751643857998215884, guid: 73b9e2f87295c64429b522648fd8fbf8, type: 3}
+  _energyProduction: 0
+  _powerRadius: 0
+  RequiresDeposit: 0
+  TargetResourceType: 2
+  MiningRatePerSecond: 15
+  EnergyStorageCapacity: 0

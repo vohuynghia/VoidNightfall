@@ -12,26 +12,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3701c2fa3ae4e604ba7015977f35a073, type: 3}
   m_Name: BD_MetalExtractor
   m_EditorClassIdentifier: Assembly-CSharp::BuildingData
-  BuildingName: Carbonium Collector
-  Description: "Thu th\u1EADp Carbonium t\u1EF1 \u0111\u1ED9ng theo th\u1EDDi gian"
+  BuildingName: Metal Extractor
+  Description: Automatic metal collection over time.
   Icon: {fileID: 0}
   Category: 3
   Width: 1
   Height: 1
-  CarboniumCost: 50
-  MetalCost: 0
+  CarboniumCost: 0
+  MetalCost: 50
   EnergyCost: 0
   Requirement: None
-  Health: 100
+  Health: 1000
   BuildTime: 10
   Damage: 0
   FireRate: 0
   Range: 0
   EnergyUpkeep: 20
-  Prefab: {fileID: 312894564011032502, guid: 283ba9be0663d1a418af01802d57f725, type: 3}
+  Prefab: {fileID: 4610264602417937703, guid: 19f196242345e6c4c85370fece6fc92b, type: 3}
   _energyProduction: 0
   _powerRadius: 0
   RequiresDeposit: 1
-  TargetResourceType: 2
+  TargetResourceType: 3
   MiningRatePerSecond: 1
   EnergyStorageCapacity: 0

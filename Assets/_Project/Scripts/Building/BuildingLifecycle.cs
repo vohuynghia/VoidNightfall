@@ -35,6 +35,7 @@ public class BuildingLifecycle : MonoBehaviour
 	private PlacedBuildingInfo _buildingInfo;
 	private HealthSystem _healthSystem;
 	private GameObject _spawnedNoPowerIcon;
+	private bool _isStorageApplied = false;
 
 	private struct RendererData
 	{
@@ -95,6 +96,8 @@ public class BuildingLifecycle : MonoBehaviour
 		{
 			PowerGridManager.Instance.UnregisterBuilding(this);
 		}
+
+		ApplyStorageCapacity(-1);
 	}
 
 	/// <summary>
@@ -110,10 +113,30 @@ public class BuildingLifecycle : MonoBehaviour
 		if (PowerGridManager.Instance != null)
 			PowerGridManager.Instance.RegisterBuilding(this);
 
+		ApplyStorageCapacity(1);
+
 		if (TryGetComponent<EnergyNode>(out var energyNode))
 			energyNode.RefreshConnections();
 	}
 
+	private void ApplyStorageCapacity(int sign)
+	{
+		if (_buildingInfo == null || _buildingInfo.Data == null || ResourceManager.Instance == null)
+			return;
+
+		// Chống cộng/trừ trùng lặp 2 lần
+		if (sign > 0 && _isStorageApplied) return;
+		if (sign < 0 && !_isStorageApplied) return;
+
+		var data = _buildingInfo.Data;
+		if (data.CarboniumStorageCapacity > 0)
+			ResourceManager.Instance.ModifyRates(ResourceType.Carbonium, 0, 0, sign * data.CarboniumStorageCapacity);
+
+		if (data.MetalStorageCapacity > 0)
+			ResourceManager.Instance.ModifyRates(ResourceType.Metal, 0, 0, sign * data.MetalStorageCapacity);
+
+		_isStorageApplied = (sign > 0);
+	}
 	// ================== GIAI ĐOẠN 1: XÂY DỰNG ==================
 
 	public void InitLifecycle(BuildingData data)
@@ -165,6 +188,8 @@ public class BuildingLifecycle : MonoBehaviour
 		if (PowerGridManager.Instance != null)
 			PowerGridManager.Instance.RegisterBuilding(this);
 
+		ApplyStorageCapacity(1);
+
 		if (TryGetComponent<EnergyNode>(out var energyNode))
 			energyNode.RefreshConnections();
 
@@ -188,6 +213,8 @@ public class BuildingLifecycle : MonoBehaviour
 		if (PowerGridManager.Instance != null)
 			PowerGridManager.Instance.UnregisterBuilding(this);
 
+		ApplyStorageCapacity(-1);
+
 		if (TryGetComponent<EnergyNode>(out var energyNode))
 			energyNode.DisconnectAll();
 
@@ -210,6 +237,8 @@ public class BuildingLifecycle : MonoBehaviour
 
 		if (PowerGridManager.Instance != null)
 			PowerGridManager.Instance.RegisterBuilding(this);
+
+		ApplyStorageCapacity(1);
 
 		if (TryGetComponent<EnergyNode>(out var energyNode))
 			energyNode.RefreshConnections();

@@ -61,6 +61,13 @@ public class BuildingData : ScriptableObject
 
 	public int EnergyStorageCapacity;
 
+	[Header("Resource Storage")]
+	[Tooltip("Lượng sức chứa tối đa cộng thêm cho kho Carbonium (vd: +1000)")]
+	public int CarboniumStorageCapacity;
+
+	[Tooltip("Lượng sức chứa tối đa cộng thêm cho kho Metal (vd: +1000)")]
+	public int MetalStorageCapacity;
+
 	// Public properties để truy xuất
 	public int EnergyProduction => _energyProduction;
 	public float PowerRadius => _powerRadius;

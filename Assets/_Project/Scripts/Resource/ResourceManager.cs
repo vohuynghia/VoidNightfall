@@ -8,7 +8,7 @@ public class ResourceManager : MonoBehaviour
 	[Header("Starting Resources")]
 	[SerializeField] private int _startingCarbonium = 200;
 	[SerializeField] private int _startingMetal = 100;
-	[SerializeField] private int _defaultMaxStorage = 4000;
+	[SerializeField] private int _defaultMaxStorage = 800;
 
 	private readonly Dictionary<ResourceType, int> _resources = new();
 	private readonly Dictionary<ResourceType, int> _maxStorage = new();

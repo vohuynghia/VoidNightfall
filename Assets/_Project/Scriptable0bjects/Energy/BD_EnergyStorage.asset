@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3701c2fa3ae4e604ba7015977f35a073, type: 3}
+  m_Name: BD_EnergyStorage
+  m_EditorClassIdentifier: Assembly-CSharp::BuildingData
+  BuildingName: Energy Storage
+  Description: Increase energy storage capacity
+  Icon: {fileID: 0}
+  Category: 1
+  Width: 2
+  Height: 2
+  CarboniumCost: 50
+  MetalCost: 0
+  EnergyCost: 0
+  Requirement: None
+  Health: 500
+  BuildTime: 5
+  Damage: 0
+  FireRate: 0
+  Range: 0
+  EnergyUpkeep: 0
+  Prefab: {fileID: 784427764782595334, guid: ef4311582ac27c94086d6a35682f49f9, type: 3}
+  _energyProduction: 0
+  _powerRadius: 0
+  RequiresDeposit: 0
+  TargetResourceType: 2
+  MiningRatePerSecond: 15
+  EnergyStorageCapacity: 0
+  CarboniumStorageCapacity: 0
+  MetalStorageCapacity: 0
