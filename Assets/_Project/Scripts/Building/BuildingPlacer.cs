@@ -710,12 +710,15 @@ public class BuildingPlacer : MonoBehaviour
 		{
 			if (dep == null || !dep.gameObject.activeInHierarchy || dep.IsDepleted) continue;
 
+			// Lấy trực tiếp bán kính tác dụng trên Inspector của vỉa quặng (trừ đi 1.0m để không chặn sát mép ngoài quá gắt)
+			float depositRadius = Mathf.Max(0.8f, dep.InteractRadius - 1.0f);
+
 			Vector3 depPos = dep.transform.position;
-			bool overlapX = Mathf.Abs(depPos.x - worldPos.x) < (halfW + depositPadding);
-			bool overlapZ = Mathf.Abs(depPos.z - worldPos.z) < (halfH + depositPadding);
+			bool overlapX = Mathf.Abs(depPos.x - worldPos.x) < (halfW + depositRadius);
+			bool overlapZ = Mathf.Abs(depPos.z - worldPos.z) < (halfH + depositRadius);
 
 			if (overlapX && overlapZ)
-				return false; // Vướng vỉa quặng -> báo đỏ và chặn đặt
+				return false; // Vướng vùng vỉa quặng -> báo đỏ và chặn đặt
 		}
 
 		return true;

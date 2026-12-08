@@ -62,7 +62,7 @@ public class ResourceDeposit : MonoBehaviour
 	public static ResourceDeposit FindDepositAt(Vector3 position, float searchRadius, ResourceType? requiredType = null, bool mustBeUnoccupied = false)
 	{
 		ResourceDeposit best = null;
-		float minDist = searchRadius;
+		float minDist = float.MaxValue;
 
 		foreach (var dep in AllDeposits)
 		{
@@ -70,8 +70,13 @@ public class ResourceDeposit : MonoBehaviour
 			if (mustBeUnoccupied && dep.IsOccupiedByMiner) continue;
 			if (requiredType.HasValue && dep.ResourceType != requiredType.Value) continue;
 
-			float dist = Vector3.Distance(new Vector3(position.x, 0f, position.z), new Vector3(dep.transform.position.x, 0f, dep.transform.position.z));
-			if (dist <= Mathf.Max(searchRadius, dep.InteractRadius) && dist < minDist)
+			float effectiveRadius = Mathf.Max(searchRadius, dep.InteractRadius);
+			float dist = Vector3.Distance(
+				new Vector3(position.x, 0f, position.z),
+				new Vector3(dep.transform.position.x, 0f, dep.transform.position.z)
+			);
+
+			if (dist <= effectiveRadius && dist < minDist)
 			{
 				minDist = dist;
 				best = dep;
