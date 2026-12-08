@@ -416,6 +416,8 @@ public class BuildingPlacer : MonoBehaviour
 			BuildingType = _selectedBuilding.BuildingName,
 			GridPosition = gridPos
 		});
+
+		SpawnPreview(_selectedBuilding);
 	}
 
 	public void EnterMoveMode()
