@@ -28,7 +28,7 @@ MonoBehaviour:
   FireRate: 0
   Range: 0
   EnergyUpkeep: 0
-  Prefab: {fileID: 1571677948514613268, guid: 7df68d6b16886094589029f457508aae, type: 3}
+  Prefab: {fileID: 5546495047792028790, guid: 7df68d6b16886094589029f457508aae, type: 3}
   _energyProduction: 50
   _powerRadius: 12
   RequiresDeposit: 0
