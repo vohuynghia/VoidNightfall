@@ -3,7 +3,27 @@ guid: a05e35ab34ad8fb4e9519348a24fd005
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_ArmorWhite
+    second: {fileID: 2100000, guid: 22531fe4af35bf54691f8b38d6160267, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_CyanGlow
+    second: {fileID: 2100000, guid: dac2414ca1234f34c9d6645bd946d1f4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Gunmetal
+    second: {fileID: 2100000, guid: 384eeec9a29bd554481409caffe25811, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_SafetyOrange
+    second: {fileID: 2100000, guid: b6d70ce6555eb6146a49adaa112d4fdf, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

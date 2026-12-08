@@ -273,6 +273,7 @@ GameObject:
   - component: {fileID: 6296815492957498681}
   - component: {fileID: -7390904833127367807}
   - component: {fileID: 196869198894916411}
+  - component: {fileID: -2294094271244797561}
   m_Layer: 0
   m_Name: Building_TurretSniper
   m_TagString: Building
@@ -453,3 +454,21 @@ MonoBehaviour:
   _noPowerPrefab: {fileID: 7986688279003696172, guid: 842682f2b82e92f40a011f7f6f2ed1ba, type: 3}
   _iconHeightOffset: 2.5
   _startActive: 0
+--- !u!114 &-2294094271244797561
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6257041274305386354}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff597f3859d7f474489ff1ff706cc864, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnergyNode
+  _connectionRange: 4
+  _cableHeightOffset: 0.22
+  _cablePrefab: {fileID: 0}
+  _cableOuterMaterial: {fileID: 0}
+  _cableCoreMaterial: {fileID: 0}
+  _cableThickness: 0.14

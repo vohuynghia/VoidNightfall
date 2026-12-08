@@ -6,6 +6,7 @@ public class PowerGridManager : MonoBehaviour
 	public static PowerGridManager Instance { get; private set; }
 
 	private readonly List<EnergyNode> _allNodes = new();
+	public List<EnergyNode> AllNodes => _allNodes;
 	private readonly List<BuildingLifecycle> _registeredBuildings = new();
 
 	[Header("Energy Storage Settings")]
@@ -172,7 +173,7 @@ public class PowerGridManager : MonoBehaviour
 				continue;
 			}
 
-			bool inCoverage = IsCoveredByEnergizedNode(b.transform.position, energizedNodes);
+			bool inCoverage = IsBuildingPowered(b, energizedNodes);
 			b.SetPowered(hasGlobalPower && inCoverage);
 		}
 
@@ -191,12 +192,19 @@ public class PowerGridManager : MonoBehaviour
 		});
 	}
 
-	private bool IsCoveredByEnergizedNode(Vector3 pos, HashSet<EnergyNode> energizedNodes)
+	private bool IsBuildingPowered(BuildingLifecycle building, HashSet<EnergyNode> energizedNodes)
 	{
+		// 1. Ưu tiên kiểm tra trực tiếp: nếu chính công trình này có EnergyNode và đã được BFS nạp điện
+		if (building.TryGetComponent<EnergyNode>(out var selfNode) && energizedNodes.Contains(selfNode))
+			return true;
+
+		// 2. Dự phòng cho công trình chưa gắn EnergyNode: kiểm tra khoảng cách phẳng (X, Z) tới các Node có điện
+		Vector3 bPosXZ = new Vector3(building.transform.position.x, 0f, building.transform.position.z);
 		foreach (var node in energizedNodes)
 		{
 			if (node == null) continue;
-			if (Vector3.Distance(node.transform.position, pos) <= node.ConnectionRange)
+			Vector3 nPosXZ = new Vector3(node.transform.position.x, 0f, node.transform.position.z);
+			if (Vector3.Distance(nPosXZ, bPosXZ) <= node.ConnectionRange)
 				return true;
 		}
 		return false;

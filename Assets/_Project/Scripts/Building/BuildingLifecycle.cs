@@ -109,6 +109,9 @@ public class BuildingLifecycle : MonoBehaviour
 
 		if (PowerGridManager.Instance != null)
 			PowerGridManager.Instance.RegisterBuilding(this);
+
+		if (TryGetComponent<EnergyNode>(out var energyNode))
+			energyNode.RefreshConnections();
 	}
 
 	// ================== GIAI ĐOẠN 1: XÂY DỰNG ==================
@@ -162,6 +165,9 @@ public class BuildingLifecycle : MonoBehaviour
 		if (PowerGridManager.Instance != null)
 			PowerGridManager.Instance.RegisterBuilding(this);
 
+		if (TryGetComponent<EnergyNode>(out var energyNode))
+			energyNode.RefreshConnections();
+
 		Debug.Log($"[BuildingLifecycle] {gameObject.name} hoàn tất xây dựng!");
 	}
 
@@ -182,6 +188,9 @@ public class BuildingLifecycle : MonoBehaviour
 		if (PowerGridManager.Instance != null)
 			PowerGridManager.Instance.UnregisterBuilding(this);
 
+		if (TryGetComponent<EnergyNode>(out var energyNode))
+			energyNode.DisconnectAll();
+
 		Debug.Log($"[BuildingLifecycle] {gameObject.name} đã sập! Chuyển sang trạng thái phế tích.");
 	}
 
@@ -201,6 +210,9 @@ public class BuildingLifecycle : MonoBehaviour
 
 		if (PowerGridManager.Instance != null)
 			PowerGridManager.Instance.RegisterBuilding(this);
+
+		if (TryGetComponent<EnergyNode>(out var energyNode))
+			energyNode.RefreshConnections();
 
 		Debug.Log($"[BuildingLifecycle] {gameObject.name} đã được phục hồi thành công!");
 	}

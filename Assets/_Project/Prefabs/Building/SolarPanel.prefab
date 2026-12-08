@@ -122,10 +122,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnergyNode
   _connectionRange: 8
-  _beamHeightOffset: 1.2
-  _energyBeamMaterial: {fileID: 0}
-  _beamWidth: 0.08
-  _beamColor: {r: 0, g: 0.85, b: 1, a: 0.9}
+  _cableHeightOffset: 0.22
+  _cablePrefab: {fileID: 0}
+  _cableOuterMaterial: {fileID: 2100000, guid: ac6aa0c304573374f89a0245308dc582, type: 2}
+  _cableCoreMaterial: {fileID: 2100000, guid: c0105693712c8bd46ac810205e971f41, type: 2}
+  _cableThickness: 0.14
 --- !u!65 &5976832964231345682
 BoxCollider:
   m_ObjectHideFlags: 0

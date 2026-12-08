@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 8d41a01717416ca41884bc27d3e341f9
+guid: a87056bb183818c44b5e39b0880984f0
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
@@ -8,22 +8,22 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Mat_ArmorWhite
-    second: {fileID: 2100000, guid: 1f39d1512a9e2954ba1287500e2faf7c, type: 2}
+    second: {fileID: 2100000, guid: a0eb8aa0b9570f34f9073009f9574272, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Mat_CyanGlow
-    second: {fileID: 2100000, guid: c0105693712c8bd46ac810205e971f41, type: 2}
+    second: {fileID: 2100000, guid: b9c69fd760a3bcb43b1ad006e043bd8b, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Mat_Gunmetal
-    second: {fileID: 2100000, guid: ac6aa0c304573374f89a0245308dc582, type: 2}
+    second: {fileID: 2100000, guid: c5072fc76475a0545b48e63c78ba7172, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Mat_SafetyOrange
-    second: {fileID: 2100000, guid: a5f7d92d3d1852e4ebf4ad39564bcda8, type: 2}
+    second: {fileID: 2100000, guid: 5530730b726abf44e82dd58556115474, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -61,8 +61,8 @@ ModelImporter:
     importPhysicalCameras: 1
     importVisibility: 1
     importBlendShapes: 1
-    importCameras: 0
-    importLights: 0
+    importCameras: 1
+    importLights: 1
     nodeNameCollisionStrategy: 1
     fileIdsGeneration: 2
     swapUVChannels: 0
