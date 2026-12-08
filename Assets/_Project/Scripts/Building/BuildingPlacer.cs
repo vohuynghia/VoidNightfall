@@ -690,13 +690,37 @@ public class BuildingPlacer : MonoBehaviour
 
 	bool IsValidDepositCondition(Vector3 worldPos)
 	{
-		if (_selectedBuilding == null || !_selectedBuilding.RequiresDeposit)
-			return true;
+		if (_selectedBuilding == null) return false;
 
-		var deposit = ResourceDeposit.FindDepositAt(worldPos, 2.5f, _selectedBuilding.TargetResourceType, mustBeUnoccupied: true);
-		return deposit != null;
+		// 1. Công trình khai thác (RequiresDeposit = true): Bắt buộc phải đặt trúng vỉa quặng đúng loại và chưa có máy chiếm
+		if (_selectedBuilding.RequiresDeposit)
+		{
+			var deposit = ResourceDeposit.FindDepositAt(worldPos, 2.5f, _selectedBuilding.TargetResourceType, mustBeUnoccupied: true);
+			return deposit != null;
+		}
+
+		// 2. Công trình thường (RequiresDeposit = false): Cấm đặt đè lên bất kỳ vỉa quặng nào trong phạm vi kích thước nhà
+		float cellSize = GridManager.Instance != null ? GridManager.Instance.CellSize : 2f;
+		float halfW = (_selectedBuilding.Width * cellSize) * 0.5f;
+		float halfH = (_selectedBuilding.Height * cellSize) * 0.5f;
+		float depositPadding = 0.8f; // Bán kính an toàn quanh tâm vỉa quặng để không đè lên rìa tinh thể
+
+		var allDeposits = FindObjectsByType<ResourceDeposit>(FindObjectsSortMode.None);
+		foreach (var dep in allDeposits)
+		{
+			if (dep == null || !dep.gameObject.activeInHierarchy || dep.IsDepleted) continue;
+
+			Vector3 depPos = dep.transform.position;
+			bool overlapX = Mathf.Abs(depPos.x - worldPos.x) < (halfW + depositPadding);
+			bool overlapZ = Mathf.Abs(depPos.z - worldPos.z) < (halfH + depositPadding);
+
+			if (overlapX && overlapZ)
+				return false; // Vướng vỉa quặng -> báo đỏ và chặn đặt
+		}
+
+		return true;
 	}
-	
+
 	Vector3 GetBuildingCenterWorldPos(Vector3Int originGridPos, BuildingData data)
 	{
 		Vector3 corner = GridManager.Instance.GridToWorld(originGridPos);
