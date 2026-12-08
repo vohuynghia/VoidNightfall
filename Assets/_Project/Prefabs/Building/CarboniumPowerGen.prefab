@@ -138,8 +138,8 @@ MonoBehaviour:
   _connectionRange: 8
   _cableHeightOffset: 0.22
   _cablePrefab: {fileID: 0}
-  _cableOuterMaterial: {fileID: 2100000, guid: ac6aa0c304573374f89a0245308dc582, type: 2}
-  _cableCoreMaterial: {fileID: 2100000, guid: c0105693712c8bd46ac810205e971f41, type: 2}
+  _cableOuterMaterial: {fileID: 0}
+  _cableCoreMaterial: {fileID: 0}
   _cableThickness: 0.14
 --- !u!114 &1080469265416667981
 MonoBehaviour:
@@ -155,6 +155,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlacedBuildingInfo
   _data: {fileID: 0}
   _gridPosition: {x: 0, y: 0, z: 0}
+  _rotationSteps: 0
 --- !u!114 &2754384267758507973
 MonoBehaviour:
   m_ObjectHideFlags: 0

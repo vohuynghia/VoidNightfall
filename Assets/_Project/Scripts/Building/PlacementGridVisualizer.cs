@@ -65,18 +65,21 @@ public class PlacementGridVisualizer : MonoBehaviour
 		foreach (var t in _tilePool) if (t != null) t.gameObject.SetActive(false);
 	}
 
-	public void UpdateVisual(Vector3Int originGridPos, BuildingData data, bool depositAndResourceValid)
+	public void UpdateVisual(Vector3Int originGridPos, BuildingData data, bool depositAndResourceValid, int effectiveWidth = -1, int effectiveHeight = -1)
 	{
 		if (GridManager.Instance == null || data == null) { Hide(); return; }
+
+		int width = effectiveWidth > 0 ? effectiveWidth : data.Width;
+		int height = effectiveHeight > 0 ? effectiveHeight : data.Height;
 
 		float cellSize = GridManager.Instance.CellSize;
 		int lineIdx = 0;
 
 		// 1. V? các ???ng k? l??i xung quanh con tr? chu?t
 		int minX = originGridPos.x - _gridRadius;
-		int maxX = originGridPos.x + data.Width + _gridRadius;
+		int maxX = originGridPos.x + width + _gridRadius;
 		int minZ = originGridPos.z - _gridRadius;
-		int maxZ = originGridPos.z + data.Height + _gridRadius;
+		int maxZ = originGridPos.z + height + _gridRadius;
 
 		for (int x = minX; x <= maxX; x++)
 		{
@@ -95,11 +98,11 @@ public class PlacementGridVisualizer : MonoBehaviour
 		for (int i = lineIdx; i < _linePool.Count; i++)
 			_linePool[i].gameObject.SetActive(false);
 
-		// 2. Tô màu t?ng ô trong ph?m vi Width x Height c?a công trình
+		// 2. Tô màu t?ng ô trong ph?m vi Width x Height sau khi xoay c?a công trình
 		int tileIdx = 0;
-		for (int x = 0; x < data.Width; x++)
+		for (int x = 0; x < width; x++)
 		{
-			for (int z = 0; z < data.Height; z++)
+			for (int z = 0; z < height; z++)
 			{
 				Vector3Int checkPos = new Vector3Int(originGridPos.x + x, 0, originGridPos.z + z);
 				bool cellFree = GridManager.Instance.CanPlace(checkPos);

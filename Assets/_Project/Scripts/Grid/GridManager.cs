@@ -89,14 +89,14 @@ public class GridManager : MonoBehaviour
 		return true;
 	}
 
-	// Đặt công trình chiếm toàn bộ vùng Width x Height
-	public bool PlaceAreaOnGrid(Vector3Int originGridPos, GameObject obj, BuildingData data)
+	// Đặt công trình chiếm toàn bộ vùng Width x Height (có hỗ trợ xoay)
+	public bool PlaceAreaOnGrid(Vector3Int originGridPos, GameObject obj, BuildingData data, int width, int height)
 	{
-		if (!CanPlaceArea(originGridPos, data.Width, data.Height)) return false;
+		if (!CanPlaceArea(originGridPos, width, height)) return false;
 
-		for (int x = 0; x < data.Width; x++)
+		for (int x = 0; x < width; x++)
 		{
-			for (int z = 0; z < data.Height; z++)
+			for (int z = 0; z < height; z++)
 			{
 				var pos = new Vector3Int(originGridPos.x + x, 0, originGridPos.z + z);
 				var cell = _grid[pos.x, pos.z];
@@ -106,20 +106,28 @@ public class GridManager : MonoBehaviour
 		}
 		return true;
 	}
-
-	// Xóa công trình khỏi toàn bộ vùng Width x Height (khi Di chuyển / Bán)
-	public void RemoveAreaFromGrid(Vector3Int originGridPos, BuildingData data)
+	public bool PlaceAreaOnGrid(Vector3Int originGridPos, GameObject obj, BuildingData data)
 	{
-		int w = data != null ? data.Width : 1;
-		int h = data != null ? data.Height : 1;
+		return PlaceAreaOnGrid(originGridPos, obj, data, data.Width, data.Height);
+	}
 
-		for (int x = 0; x < w; x++)
+	// Xóa công trình khỏi toàn bộ vùng Width x Height (có hỗ trợ xoay)
+	public void RemoveAreaFromGrid(Vector3Int originGridPos, int width, int height)
+	{
+		for (int x = 0; x < width; x++)
 		{
-			for (int z = 0; z < h; z++)
+			for (int z = 0; z < height; z++)
 			{
 				RemoveFromGrid(new Vector3Int(originGridPos.x + x, 0, originGridPos.z + z));
 			}
 		}
+	}
+
+	public void RemoveAreaFromGrid(Vector3Int originGridPos, BuildingData data)
+	{
+		int w = data != null ? data.Width : 1;
+		int h = data != null ? data.Height : 1;
+		RemoveAreaFromGrid(originGridPos, w, h);
 	}
 	// Đặt building lên ô
 	public bool PlaceOnGrid(Vector3Int gridPos)

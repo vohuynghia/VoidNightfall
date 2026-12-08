@@ -39,6 +39,7 @@ public class BuildingPlacer : MonoBehaviour
 	private static readonly int LegacyColorID = Shader.PropertyToID("_Color");
 
 	private BuildingData _selectedBuilding;
+	private int _currentRotationSteps = 0; // 0 = 0°, 1 = 90°, 2 = 180°, 3 = 270°
 	private GameObject _previewObject;
 	private PlacementMode _mode = PlacementMode.None;
 	private Camera _camera;
@@ -52,6 +53,26 @@ public class BuildingPlacer : MonoBehaviour
 	private List<PlacedBuildingInfo> _buildingsInRepairArea = new List<PlacedBuildingInfo>();
 	private Dictionary<PlacedBuildingInfo, GameObject> _tempHealthBars = new Dictionary<PlacedBuildingInfo, GameObject>();
 	private Dictionary<ResourceType, int> _totalRepairCost = new Dictionary<ResourceType, int>();
+
+	public bool IsPlacingOrMoving => _mode == PlacementMode.Placing || _mode == PlacementMode.Moving;
+
+	private int GetEffectiveWidth(BuildingData data)
+	{
+		if (data == null) return 1;
+		return (_currentRotationSteps % 2 == 0) ? data.Width : data.Height;
+	}
+
+	private int GetEffectiveHeight(BuildingData data)
+	{
+		if (data == null) return 1;
+		return (_currentRotationSteps % 2 == 0) ? data.Height : data.Width;
+	}
+
+	private Quaternion GetPlacementRotation(BuildingData data)
+	{
+		if (data == null || data.Prefab == null) return Quaternion.Euler(0f, _currentRotationSteps * 90f, 0f);
+		return data.Prefab.transform.rotation * Quaternion.Euler(0f, _currentRotationSteps * 90f, 0f);
+	}
 
 	private void Awake()
 	{
@@ -328,7 +349,7 @@ public class BuildingPlacer : MonoBehaviour
 		UpdateRepairCostDisplayUI();
 	}
 
-	// ---------- CÁC HÀM CŨ (PLACING, MOVING, SELLING) ----------
+	// ---------- CÁC HÀM ĐẶT, XOAY, DI CHUYỂN & BÁN CÔNG TRÌNH ----------
 
 	public void SelectBuilding(BuildingData data)
 	{
@@ -339,6 +360,7 @@ public class BuildingPlacer : MonoBehaviour
 	void EnterPlacingMode()
 	{
 		_mode = PlacementMode.Placing;
+		_currentRotationSteps = 0; // Reset góc xoay về 0° khi chọn công trình mới
 		ClearHoverHighlight();
 		ClearRepairAreaVisuals();
 		SpawnPreview(_selectedBuilding);
@@ -346,6 +368,7 @@ public class BuildingPlacer : MonoBehaviour
 
 	void UpdatePlacing()
 	{
+		HandleRotationScroll();
 		UpdatePreviewPosition();
 		bool pointerOverUI = IsPointerOverUI();
 
@@ -356,15 +379,35 @@ public class BuildingPlacer : MonoBehaviour
 			ExitMode();
 	}
 
+	void HandleRotationScroll()
+	{
+		if (_selectedBuilding == null) return;
+
+		float scroll = Input.GetAxis("Mouse ScrollWheel");
+		if (scroll > 0.05f || Input.GetKeyDown(KeyCode.R))
+		{
+			_currentRotationSteps = (_currentRotationSteps + 1) % 4;
+		}
+		else if (scroll < -0.05f)
+		{
+			_currentRotationSteps = (_currentRotationSteps + 3) % 4; // Xoay ngược lại 90°
+		}
+	}
+
 	void TryPlaceNewBuilding()
 	{
 		Vector3Int gridPos = GetGridPositionFromMouse();
-		if (gridPos == Vector3Int.one * -999) return;
+		if (gridPos == Vector3Int.one * -999 || _selectedBuilding == null) return;
 
-		Vector3 centerWorldPos = GetBuildingCenterWorldPos(gridPos, _selectedBuilding);
-		if (!GridManager.Instance.CanPlaceArea(gridPos, _selectedBuilding.Width, _selectedBuilding.Height) || !IsValidDepositCondition(centerWorldPos)) return;
+		int effW = GetEffectiveWidth(_selectedBuilding);
+		int effH = GetEffectiveHeight(_selectedBuilding);
+		Vector3 centerWorldPos = GetBuildingCenterWorldPos(gridPos, effW, effH);
 
-		if (!ResourceManager.Instance.SpendMultiple(_selectedBuilding.GetCosts())) return;
+		if (!GridManager.Instance.CanPlaceArea(gridPos, effW, effH) || !IsValidDepositCondition(centerWorldPos, effW, effH))
+			return;
+
+		if (!ResourceManager.Instance.SpendMultiple(_selectedBuilding.GetCosts()))
+			return;
 
 		SpawnBuildingAt(gridPos, _selectedBuilding, true);
 
@@ -380,6 +423,7 @@ public class BuildingPlacer : MonoBehaviour
 		_mode = PlacementMode.Moving;
 		_movingBuildingInfo = null;
 		_isHoldingMovedBuilding = false;
+		_currentRotationSteps = 0;
 		ClearPreview();
 		ClearHoverHighlight();
 		ClearRepairAreaVisuals();
@@ -397,6 +441,7 @@ public class BuildingPlacer : MonoBehaviour
 		}
 		else
 		{
+			HandleRotationScroll();
 			UpdatePreviewPosition();
 			if (Input.GetMouseButtonDown(0) && !pointerOverUI)
 				TryDropMovedBuilding();
@@ -419,9 +464,11 @@ public class BuildingPlacer : MonoBehaviour
 		ClearHoverHighlight();
 		_movingBuildingInfo = info;
 		_selectedBuilding = info.Data;
+		_currentRotationSteps = info.RotationSteps; // Giữ nguyên góc xoay hiện tại của nhà khi nhấc lên
 		_isHoldingMovedBuilding = true;
 
-		GridManager.Instance.RemoveAreaFromGrid(info.GridPosition, info.Data);
+		// Xóa đúng kích thước vùng ô đã xoay của công trình cũ
+		GridManager.Instance.RemoveAreaFromGrid(info.GridPosition, info.EffectiveWidth, info.EffectiveHeight);
 		Destroy(info.gameObject);
 
 		SpawnPreview(_selectedBuilding);
@@ -430,16 +477,21 @@ public class BuildingPlacer : MonoBehaviour
 	void TryDropMovedBuilding()
 	{
 		Vector3Int gridPos = GetGridPositionFromMouse();
-		if (gridPos == Vector3Int.one * -999) return;
+		if (gridPos == Vector3Int.one * -999 || _selectedBuilding == null) return;
 
-		Vector3 centerWorldPos = GetBuildingCenterWorldPos(gridPos, _selectedBuilding);
-		if (!GridManager.Instance.CanPlaceArea(gridPos, _selectedBuilding.Width, _selectedBuilding.Height) || !IsValidDepositCondition(centerWorldPos)) return;
+		int effW = GetEffectiveWidth(_selectedBuilding);
+		int effH = GetEffectiveHeight(_selectedBuilding);
+		Vector3 centerWorldPos = GetBuildingCenterWorldPos(gridPos, effW, effH);
+
+		if (!GridManager.Instance.CanPlaceArea(gridPos, effW, effH) || !IsValidDepositCondition(centerWorldPos, effW, effH))
+			return;
 
 		SpawnBuildingAt(gridPos, _selectedBuilding, false);
 
 		_movingBuildingInfo = null;
 		_isHoldingMovedBuilding = false;
 		_selectedBuilding = null;
+		_currentRotationSteps = 0;
 		ClearPreview();
 	}
 
@@ -481,9 +533,11 @@ public class BuildingPlacer : MonoBehaviour
 
 		var data = info.Data;
 		var gridPos = info.GridPosition;
+		int effW = info.EffectiveWidth;
+		int effH = info.EffectiveHeight;
 
 		ClearHoverHighlight();
-		GridManager.Instance.RemoveAreaFromGrid(info.GridPosition, info.Data);
+		GridManager.Instance.RemoveAreaFromGrid(gridPos, effW, effH);
 		Destroy(info.gameObject);
 
 		foreach (var kvp in data.GetCosts())
@@ -555,12 +609,16 @@ public class BuildingPlacer : MonoBehaviour
 
 	void SpawnBuildingAt(Vector3Int gridPos, BuildingData data, bool isNewConstruction = true)
 	{
-		Vector3 worldPos = GetBuildingCenterWorldPos(gridPos, data);
-		GameObject obj = Instantiate(data.Prefab, worldPos, data.Prefab.transform.rotation);
+		int effW = GetEffectiveWidth(data);
+		int effH = GetEffectiveHeight(data);
+		Vector3 worldPos = GetBuildingCenterWorldPos(gridPos, effW, effH);
+		Quaternion spawnRot = GetPlacementRotation(data);
+
+		GameObject obj = Instantiate(data.Prefab, worldPos, spawnRot);
 
 		if (!obj.TryGetComponent<PlacedBuildingInfo>(out var info))
 			info = obj.AddComponent<PlacedBuildingInfo>();
-		info.Init(data, gridPos);
+		info.Init(data, gridPos, _currentRotationSteps);
 
 		if (!obj.TryGetComponent<BuildingLifecycle>(out var lifecycle))
 			lifecycle = obj.AddComponent<BuildingLifecycle>();
@@ -570,7 +628,7 @@ public class BuildingPlacer : MonoBehaviour
 		else
 			lifecycle.SetActiveInstantly();
 
-		GridManager.Instance.PlaceAreaOnGrid(gridPos, obj, data);
+		GridManager.Instance.PlaceAreaOnGrid(gridPos, obj, data, effW, effH);
 		ClearPreview();
 	}
 
@@ -610,19 +668,22 @@ public class BuildingPlacer : MonoBehaviour
 			return;
 		}
 
-		Vector3 centerWorldPos = GetBuildingCenterWorldPos(gridPos, _selectedBuilding);
+		int effW = GetEffectiveWidth(_selectedBuilding);
+		int effH = GetEffectiveHeight(_selectedBuilding);
+		Vector3 centerWorldPos = GetBuildingCenterWorldPos(gridPos, effW, effH);
+
 		_previewObject.transform.position = centerWorldPos + Vector3.up * 0.05f;
-		_previewObject.transform.rotation = _selectedBuilding.Prefab.transform.rotation;
+		_previewObject.transform.rotation = GetPlacementRotation(_selectedBuilding);
 
 		bool hasResources = (_mode == PlacementMode.Moving) || HasEnoughResourcesForSelected();
-		bool validDeposit = IsValidDepositCondition(centerWorldPos);
-		bool areaFree = GridManager.Instance.CanPlaceArea(gridPos, _selectedBuilding.Width, _selectedBuilding.Height);
+		bool validDeposit = IsValidDepositCondition(centerWorldPos, effW, effH);
+		bool areaFree = GridManager.Instance.CanPlaceArea(gridPos, effW, effH);
 		bool canPlace = areaFree && validDeposit && hasResources;
 
 		SetPreviewColor(canPlace);
 
 		if (_gridVisualizer != null)
-			_gridVisualizer.UpdateVisual(gridPos, _selectedBuilding, validDeposit && hasResources);
+			_gridVisualizer.UpdateVisual(gridPos, _selectedBuilding, validDeposit && hasResources, effW, effH);
 	}
 
 	void ExitMode()
@@ -631,6 +692,7 @@ public class BuildingPlacer : MonoBehaviour
 		_selectedBuilding = null;
 		_movingBuildingInfo = null;
 		_isHoldingMovedBuilding = false;
+		_currentRotationSteps = 0;
 		ClearPreview();
 		ClearHoverHighlight();
 		ClearRepairAreaVisuals();
@@ -688,7 +750,7 @@ public class BuildingPlacer : MonoBehaviour
 		return true;
 	}
 
-	bool IsValidDepositCondition(Vector3 worldPos)
+	bool IsValidDepositCondition(Vector3 worldPos, int effectiveWidth, int effectiveHeight)
 	{
 		if (_selectedBuilding == null) return false;
 
@@ -701,9 +763,8 @@ public class BuildingPlacer : MonoBehaviour
 
 		// 2. Công trình thường (RequiresDeposit = false): Cấm đặt đè lên bất kỳ vỉa quặng nào trong phạm vi kích thước nhà
 		float cellSize = GridManager.Instance != null ? GridManager.Instance.CellSize : 2f;
-		float halfW = (_selectedBuilding.Width * cellSize) * 0.5f;
-		float halfH = (_selectedBuilding.Height * cellSize) * 0.5f;
-		float depositPadding = 0.8f; // Bán kính an toàn quanh tâm vỉa quặng để không đè lên rìa tinh thể
+		float halfW = (effectiveWidth * cellSize) * 0.5f;
+		float halfH = (effectiveHeight * cellSize) * 0.5f;
 
 		var allDeposits = FindObjectsByType<ResourceDeposit>(FindObjectsSortMode.None);
 		foreach (var dep in allDeposits)
@@ -724,10 +785,10 @@ public class BuildingPlacer : MonoBehaviour
 		return true;
 	}
 
-	Vector3 GetBuildingCenterWorldPos(Vector3Int originGridPos, BuildingData data)
+	Vector3 GetBuildingCenterWorldPos(Vector3Int originGridPos, int effectiveWidth, int effectiveHeight)
 	{
 		Vector3 corner = GridManager.Instance.GridToWorld(originGridPos);
 		float cellSize = GridManager.Instance.CellSize;
-		return corner + new Vector3(data.Width * cellSize * 0.5f, 0f, data.Height * cellSize * 0.5f);
+		return corner + new Vector3(effectiveWidth * cellSize * 0.5f, 0f, effectiveHeight * cellSize * 0.5f);
 	}
 }
