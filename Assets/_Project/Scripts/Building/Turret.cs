@@ -181,15 +181,18 @@ public class Turret : MonoBehaviour
 	{
 		if (_turretProjectilePrefab == null || _firePoint == null) return;
 
-		// Nhắm vào tâm thân quái (cao ~0.9m) để đạn không bị bay cắm xuống mặt đất
-		Vector3 aimPoint = _currentTarget.position + Vector3.up * 0.9f;
+		// Với tên lửa vòng cung (CellAmmo2), nhắm thấp gần chân quái để dễ nổ lan trúng cả bầy
+		Vector3 aimPoint = (AmmoType == TurretAmmoType.CellAmmo2)
+			? _currentTarget.position + Vector3.up * 0.3f
+			: _currentTarget.position + Vector3.up * 0.9f;
+
 		Vector3 shootDirection = (aimPoint - _firePoint.position).normalized;
 
 		GameObject projObj = Instantiate(_turretProjectilePrefab, _firePoint.position, Quaternion.LookRotation(shootDirection));
 
 		if (projObj.TryGetComponent<TurretProjectile>(out var turretProj))
 		{
-			turretProj.Init(shootDirection, BulletSpeed, Damage, AmmoType, ExplosionRadius, _enemyLayer);
+			turretProj.Init(shootDirection, BulletSpeed, Damage, AmmoType, ExplosionRadius, _enemyLayer, aimPoint, _currentTarget);
 		}
 	}
 
