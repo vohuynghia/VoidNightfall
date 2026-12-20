@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3701c2fa3ae4e604ba7015977f35a073, type: 3}
-  m_Name: BD_TurretSniper
+  m_Name: BD_LongRangeTurret
   m_EditorClassIdentifier: Assembly-CSharp::BuildingData
   BuildingName: Sniper Turret
   Description: "Th\xE1p t\u1EA7m xa, s\xE1t th\u01B0\u01A1ng cao, b\u1EAFn ch\u1EADm"
@@ -28,7 +28,7 @@ MonoBehaviour:
   FireRate: 0.5
   Range: 25
   EnergyUpkeep: 15
-  Prefab: {fileID: 6257041274305386354, guid: 6ea08f2a0e3513a46acd4991b9e86957, type: 3}
+  Prefab: {fileID: 2649302143087142795, guid: 7693d9a6679827842940f94b3ce4a018, type: 3}
   _energyProduction: 0
   _powerRadius: 0
   RequiresDeposit: 0

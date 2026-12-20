@@ -1,0 +1,249 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6743920596733568290
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8905424611396141038}
+  m_Layer: 0
+  m_Name: FirePoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8905424611396141038
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6743920596733568290}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.012, y: 0.773, z: 1.26}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7368629650068013447}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &2883816220584237786
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: e8b7b7766aa382541869c381b1588e64, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 657.9955
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e8b7b7766aa382541869c381b1588e64, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.00002
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e8b7b7766aa382541869c381b1588e64, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -149.51633
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e8b7b7766aa382541869c381b1588e64, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e8b7b7766aa382541869c381b1588e64, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e8b7b7766aa382541869c381b1588e64, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e8b7b7766aa382541869c381b1588e64, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e8b7b7766aa382541869c381b1588e64, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e8b7b7766aa382541869c381b1588e64, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e8b7b7766aa382541869c381b1588e64, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: e8b7b7766aa382541869c381b1588e64, type: 3}
+      propertyPath: m_Name
+      value: LongRangeTurret
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 5640756551503960925, guid: e8b7b7766aa382541869c381b1588e64, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8905424611396141038}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e8b7b7766aa382541869c381b1588e64, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3906019506789479201}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e8b7b7766aa382541869c381b1588e64, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2084365983338442203}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e8b7b7766aa382541869c381b1588e64, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1418327297241212806}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e8b7b7766aa382541869c381b1588e64, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8244695713377801714}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e8b7b7766aa382541869c381b1588e64, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5301447974261340475}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e8b7b7766aa382541869c381b1588e64, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4859961802663902131}
+  m_SourcePrefab: {fileID: 100100000, guid: e8b7b7766aa382541869c381b1588e64, type: 3}
+--- !u!1 &2649302143087142795 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: e8b7b7766aa382541869c381b1588e64, type: 3}
+  m_PrefabInstance: {fileID: 2883816220584237786}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &3906019506789479201
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2649302143087142795}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &2084365983338442203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2649302143087142795}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b46e9fca9016af84f889060a91aed5ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthSystem
+  _maxHealth: 100
+  OnHealthChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  OnDamaged:
+    m_PersistentCalls:
+      m_Calls: []
+  OnDeath:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &1418327297241212806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2649302143087142795}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff597f3859d7f474489ff1ff706cc864, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnergyNode
+  _connectionRange: 8
+  _cableHeightOffset: 0.22
+  _cablePrefab: {fileID: 0}
+  _cableOuterMaterial: {fileID: 0}
+  _cableCoreMaterial: {fileID: 0}
+  _cableThickness: 0.14
+--- !u!114 &8244695713377801714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2649302143087142795}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d6747bff70b6db438007b3a88c37d1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlacedBuildingInfo
+  _data: {fileID: 0}
+  _gridPosition: {x: 0, y: 0, z: 0}
+  _rotationSteps: 0
+--- !u!114 &5301447974261340475
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2649302143087142795}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00ab9bffc4aa6b049be61ffa6910d255, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BuildingLifecycle
+  _constructionShader: {fileID: 0}
+  _hologramColor: {r: 0.06, g: 0.68, b: 1, a: 0.25}
+  _scanlineColor: {r: 0.15, g: 0.95, b: 1, a: 1}
+  _scaffoldSteelColor: {r: 0.22, g: 0.25, b: 0.29, a: 1}
+  _ruinedColor: {r: 0.22, g: 0.22, b: 0.24, a: 1}
+  _ruinedFireVfxPrefab: {fileID: 0}
+  _noPowerPrefab: {fileID: 0}
+  _topUiPadding: 0.85
+  _startActive: 0
+--- !u!114 &4859961802663902131
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2649302143087142795}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65d08b26b1a7e6e4a896f2d5c3511283, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Turret
+  _turretData: {fileID: 11400000, guid: 6857c687397b177409f24b18c4928b43, type: 2}
+  _lifecycle: {fileID: 5301447974261340475}
+  _noPowerIndicator: {fileID: 0}
+  _turretHead: {fileID: 7368629650068013447}
+  _enemyLayer:
+    serializedVersion: 2
+    m_Bits: 256
+  _turretProjectilePrefab: {fileID: 2864458712731686418, guid: 3d1b635c4b6e5e645a9b2a0bb34f6765, type: 3}
+  _firePoint: {fileID: 8905424611396141038}
+  _flameVFX: {fileID: 0}
+  _weaponType: 0
+  _ammoType: 1
+  _range: 10
+  _rotationSpeed: 8
+  _fireRate: 0.25
+  _bulletSpeed: 28
+  _damage: 15
+  _explosionRadius: 4
+  _flameConeAngle: 35
+--- !u!4 &7368629650068013447 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5640756551503960925, guid: e8b7b7766aa382541869c381b1588e64, type: 3}
+  m_PrefabInstance: {fileID: 2883816220584237786}
+  m_PrefabAsset: {fileID: 0}

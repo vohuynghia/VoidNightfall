@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 246cfd9a8ceb2a54583d769e4e00b4f8, type: 3}
-  m_Name: TD_Sniper
+  m_Name: TD_LongRange
   m_EditorClassIdentifier: Assembly-CSharp::TurretData
   DetectionRange: 25
   FireRate: 0.5
