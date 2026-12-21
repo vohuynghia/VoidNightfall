@@ -80,23 +80,30 @@ public class PlasmaSword : MonoBehaviour
 		float t = _time / _duration;
 		if (t >= 1) { _time = -1; Show(false); return; }
 
-		float weight = t < 0.15f ? t / 0.15f : t > 0.7f ? (1 - t) / 0.3f : 1;
-		float swing = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.15f, 0.65f, t));
-		float half = _arcAngle / 2;
-		float yaw = Mathf.Lerp(half, -half, swing); // chém t? ph?i sang trái
-		Vector3 dir = Quaternion.AngleAxis(yaw, Vector3.up) * _aim;
+		// 0-25% gi? tay sang ph?i, 25-65% chém, 75-100% thu tay
+		float weight = t < 0.25f ? Mathf.SmoothStep(0, 1, t / 0.25f)
+					 : t > 0.75f ? (1 - t) / 0.25f : 1;
+		float swing = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.25f, 0.65f, t));
+
+		float armYaw = Mathf.Lerp(90f, -45f, swing);  // ph?i -> trái
+		float lift = Mathf.Lerp(50f, -15f, swing);    // cao -> th?p
+		Vector3 side = Vector3.Cross(Vector3.up, _aim);
+		Vector3 armDir = Quaternion.AngleAxis(armYaw, Vector3.up)
+					   * Quaternion.AngleAxis(-lift, side) * _aim;
 
 		_savedUpper = _upperArm.localRotation;
 		_savedLower = _lowerArm.localRotation;
 		_posed = true;
 
-		Point(_upperArm, _lowerArm, dir, weight);
-		Point(_lowerArm, _hand, dir, weight);
+		Point(_upperArm, _lowerArm, armDir, weight);
+		Point(_lowerArm, _hand, armDir, weight);
 
 		Show(true);
-		_blade.SetPositionAndRotation(_hand.position, Quaternion.LookRotation(dir));
+		_blade.SetPositionAndRotation(_hand.position, Quaternion.LookRotation(armDir));
 		_blade.localScale = Vector3.one * Mathf.Clamp01(weight * 1.5f);
-		BuildArc(half, yaw, t);
+
+		float half = _arcAngle / 2;
+		BuildArc(half, Mathf.Lerp(half, -half, swing), t);
 	}
 
 	// Xoay x??ng sao cho ?o?n t? nó t?i x??ng con h??ng theo dir

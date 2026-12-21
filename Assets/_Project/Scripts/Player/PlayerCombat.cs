@@ -118,7 +118,7 @@ public class PlayerCombat : MonoBehaviour
 		{
 			Vector3 toEnemy = hit.transform.position - transform.position;
 			toEnemy.y = 0;
-			if (Vector3.Angle(aim, toEnemy) > 60f) continue; // chỉ chém trong cung 120°
+			if (Vector3.Angle(aim, toEnemy) > 75f) continue; // chém trong cung 150°
 
 			HealthSystem health = hit.GetComponentInParent<HealthSystem>();
 			if (health != null && health.CurrentHealth > 0f && damaged.Add(health))
