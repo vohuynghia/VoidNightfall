@@ -17,6 +17,7 @@ public class Turret : MonoBehaviour
 	[SerializeField] private GameObject _turretProjectilePrefab; // Prefab gắn TurretProjectile (CellAmmo1 hoặc CellAmmo2)
 	[SerializeField] private Transform _firePoint;               // Điểm đầu nòng súng
 	[SerializeField] private ParticleSystem _flameVFX;           // Particle System lửa (dành riêng cho Flamethrower)
+	[SerializeField] private GameObject _muzzleVfxPrefab;
 
 	[Header("Fallback Stats (Dùng khi không gán TurretData)")]
 	[SerializeField] private TurretWeaponType _weaponType = TurretWeaponType.RapidBullet;
@@ -189,6 +190,8 @@ public class Turret : MonoBehaviour
 		Vector3 shootDirection = (aimPoint - _firePoint.position).normalized;
 
 		GameObject projObj = Instantiate(_turretProjectilePrefab, _firePoint.position, Quaternion.LookRotation(shootDirection));
+		if (_muzzleVfxPrefab != null)
+			Destroy(Instantiate(_muzzleVfxPrefab, _firePoint.position, Quaternion.LookRotation(shootDirection)), 0.3f);
 
 		if (projObj.TryGetComponent<TurretProjectile>(out var turretProj))
 		{

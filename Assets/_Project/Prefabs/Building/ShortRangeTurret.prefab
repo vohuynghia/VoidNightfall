@@ -252,6 +252,7 @@ MonoBehaviour:
   _turretProjectilePrefab: {fileID: 8248312638229195157, guid: 007f74447c95d034fa0e829a9d18b816, type: 3}
   _firePoint: {fileID: 4290915889290579413}
   _flameVFX: {fileID: 0}
+  _muzzleVfxPrefab: {fileID: 1070745445913684912, guid: 7421f2e3451ad9c46a3e27ad1641d194, type: 3}
   _weaponType: 0
   _ammoType: 1
   _range: 10
