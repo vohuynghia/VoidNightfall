@@ -12,6 +12,7 @@ public class PlayerCombat : MonoBehaviour
 	[Tooltip("Kéo khớp xương thân trên/ngực của Robot vào đây (Torso / Spine)")]
 	[SerializeField] private Transform _upperBodyBone;
 	[SerializeField] private float _upperBodyTurnSpeed = 20f;
+	[SerializeField] private GameObject _muzzleVfxPrefab;
 
 	[Header("Gun - Chuột trái")]
 	[SerializeField] private GameObject _projectilePrefab;
@@ -24,6 +25,7 @@ public class PlayerCombat : MonoBehaviour
 	[SerializeField] private float _meleeRange = 2f;
 	[SerializeField] private float _meleeDamage = 30f;
 	[SerializeField] private float _meleeCooldown = 0.5f;
+	[SerializeField] private LayerMask _enemyLayer;
 
 	private float _nextFireTime;
 	private float _nextMeleeTime;
@@ -94,6 +96,9 @@ public class PlayerCombat : MonoBehaviour
 
 		GameObject bullet = Instantiate(_projectilePrefab, _gunPoint.position, Quaternion.identity);
 		bullet.GetComponent<Projectile>().Init(direction, _bulletSpeed, _bulletDamage, "Enemy");
+
+		if (_muzzleVfxPrefab != null)
+			Destroy(Instantiate(_muzzleVfxPrefab, _gunPoint.position, Quaternion.LookRotation(direction)), 0.3f);
 	}
 
 	void TryMelee()
@@ -101,15 +106,17 @@ public class PlayerCombat : MonoBehaviour
 		if (Time.time < _nextMeleeTime) return;
 		_nextMeleeTime = Time.time + _meleeCooldown;
 
-		Collider[] hits = Physics.OverlapSphere(transform.position, _meleeRange);
+		Collider[] hits = Physics.OverlapSphere(transform.position, _meleeRange, _enemyLayer, QueryTriggerInteraction.Collide);
+		var damaged = new System.Collections.Generic.HashSet<HealthSystem>();
+
 		foreach (var hit in hits)
 		{
-			if (!hit.CompareTag("Enemy")) continue;
-			if (hit.TryGetComponent<HealthSystem>(out var health))
-			{
+			HealthSystem health = hit.GetComponentInParent<HealthSystem>();
+			if (health != null && health.CurrentHealth > 0f && damaged.Add(health))
 				health.TakeDamage(_meleeDamage);
-			}
 		}
+
+		Debug.Log($"Chém: {hits.Length} collider, {damaged.Count} quái mất máu");
 	}
 
 	bool IsPointerOverUI()
