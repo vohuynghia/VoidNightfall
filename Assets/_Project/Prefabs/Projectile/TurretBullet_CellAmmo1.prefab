@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7377644773150857850}
   - component: {fileID: 6648417269287670512}
   - component: {fileID: 7203907538080705929}
-  - component: {fileID: 3026105614643789198}
+  - component: {fileID: -7613220124095128211}
   m_Layer: 0
   m_Name: TurretBullet_CellAmmo1
   m_TagString: Untagged
@@ -141,7 +141,7 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.5
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &3026105614643789198
+--- !u!114 &-7613220124095128211
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -155,4 +155,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TurretProjectile
   _impactVfxPrefab: {fileID: 0}
   _vfxLifeTime: 1
-  _maxLifeTime: 4
+  _maxLifeTime: 6
+  _trailFadeTime: 2
+  _arcHeightRatio: 0.22
+  _minArcHeight: 3
+  _maxArcHeight: 14
+  _groundLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  _homingStrength: 3.5
+  _stopHomingAtT: 0.85

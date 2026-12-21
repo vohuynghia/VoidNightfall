@@ -30,7 +30,8 @@ Transform:
   m_LocalPosition: {x: -0, y: 1.58, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 4290915889290579413}
   m_Father: {fileID: 2989651432444284619}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &6922492770011663493
@@ -107,6 +108,7 @@ GameObject:
   - component: {fileID: 494837539153464762}
   - component: {fileID: 3779330963336210364}
   - component: {fileID: 3477400822059239088}
+  - component: {fileID: -361968452554960175}
   m_Layer: 0
   m_Name: ShortRangeTurret
   m_TagString: Untagged
@@ -228,6 +230,37 @@ MonoBehaviour:
   _noPowerPrefab: {fileID: 0}
   _topUiPadding: 0.85
   _startActive: 0
+--- !u!114 &-361968452554960175
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1447556580959662571}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65d08b26b1a7e6e4a896f2d5c3511283, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Turret
+  _turretData: {fileID: 11400000, guid: 291e5cbdc2b97f34a8c0494c0515a643, type: 2}
+  _lifecycle: {fileID: 3477400822059239088}
+  _noPowerIndicator: {fileID: 0}
+  _turretHead: {fileID: 7948465858182218962}
+  _enemyLayer:
+    serializedVersion: 2
+    m_Bits: 256
+  _turretProjectilePrefab: {fileID: 8248312638229195157, guid: 007f74447c95d034fa0e829a9d18b816, type: 3}
+  _firePoint: {fileID: 4290915889290579413}
+  _flameVFX: {fileID: 0}
+  _weaponType: 0
+  _ammoType: 1
+  _range: 10
+  _rotationSpeed: 8
+  _fireRate: 0.25
+  _bulletSpeed: 28
+  _damage: 15
+  _explosionRadius: 4
+  _flameConeAngle: 35
 --- !u!1 &3570206167245533328
 GameObject:
   m_ObjectHideFlags: 0
@@ -321,3 +354,34 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &7812441817623221278
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4290915889290579413}
+  m_Layer: 0
+  m_Name: Firepoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4290915889290579413
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7812441817623221278}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.024, y: 0.281, z: 1.059}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7948465858182218962}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

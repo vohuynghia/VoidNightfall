@@ -1,62 +1,93 @@
 ﻿using UnityEngine;
 
 /// <summary>
-/// Viên đạn bay thẳng, gây damage khi chạm enemy.
-/// Tự động kích hoạt rung camera và sinh hiệu ứng va chạm (nếu có).
+/// Viên đạn bay thẳng cho Player: chống xuyên mục tiêu bằng Raycast,
+/// tự tách Trail/Particle để tan mượt khi trúng địch.
 /// </summary>
 public class Projectile : MonoBehaviour
 {
-	[Header("Hit Effects (Tùy chọn)")]
-	[SerializeField] private GameObject _impactVfxPrefab; // Prefab hạt tia lửa (để trống nếu chưa có)
+    [Header("Hit Effects (Tùy chọn)")]
+    [SerializeField] private GameObject _impactVfxPrefab;
+    [SerializeField] private float _vfxLifeTime = 0.5f;
+    [SerializeField] private float _trailFadeTime = 0.4f;
+    [SerializeField] private float _maxLifeTime = 3f;
 
-	private float _speed;
-	private float _damage;
-	private Vector3 _direction;
-	private string _targetTag;
+    private float _speed;
+    private float _damage;
+    private Vector3 _direction;
+    private string _targetTag;
+    private bool _hasHit;
 
-	public void Init(Vector3 direction, float speed, float damage, string targetTag)
-	{
-		_direction = direction.normalized;
-		_speed = speed;
-		_damage = damage;
-		_targetTag = targetTag;
+    public void Init(Vector3 direction, float speed, float damage, string targetTag)
+    {
+        _direction = direction.normalized;
+        _speed = speed;
+        _damage = damage;
+        _targetTag = targetTag;
+        _hasHit = false;
 
-		// Xoay đầu viên đạn nhìn thẳng theo hướng bay
-		if (_direction != Vector3.zero)
-			transform.rotation = Quaternion.LookRotation(_direction);
+        if (_direction != Vector3.zero)
+            transform.rotation = Quaternion.LookRotation(_direction);
 
-		Destroy(gameObject, 3f);
-	}
+        Invoke(nameof(CleanupSelf), _maxLifeTime);
+    }
 
-	private void Update()
-	{
-		transform.position += _direction * _speed * Time.deltaTime;
-	}
+    private void Update()
+    {
+        if (_hasHit) return;
 
-	private void OnTriggerEnter(Collider other)
-	{
-		if (!other.CompareTag(_targetTag)) return;
+        float step = _speed * Time.deltaTime;
 
-		// 1. Gây sát thương (sẽ kích hoạt EnemyHitFlash thông qua OnDamaged trong HealthSystem)
-		if (other.TryGetComponent<HealthSystem>(out var health))
-		{
-			health.TakeDamage(_damage);
-		}
+        // Raycast chống đạn bay nhanh xuyên qua Collider của Enemy
+        if (Physics.Raycast(transform.position, _direction, out RaycastHit hit, step, ~0, QueryTriggerInteraction.Collide))
+        {
+            if (hit.collider.CompareTag(_targetTag))
+            {
+                transform.position = hit.point;
+                HandleHit(hit.collider);
+                return;
+            }
+        }
 
-		// 2. Rung Camera nhẹ khi đạn trúng đích
-		//if (CameraShake.Instance != null)
-		//{
-		//	CameraShake.Instance.Shake(0.04f, 0.03f);
-		//}
+        transform.position += _direction * step;
+    }
 
-		// 3. Sinh tia lửa va chạm (nếu đã kéo prefab vào Inspector)
-		if (_impactVfxPrefab != null)
-		{
-			GameObject spark = Instantiate(_impactVfxPrefab, transform.position, Quaternion.identity);
-			Destroy(spark, 0.5f);
-		}
+    private void OnTriggerEnter(Collider other)
+    {
+        if (_hasHit || !other.CompareTag(_targetTag)) return;
+        HandleHit(other);
+    }
 
-		// 4. Hủy viên đạn
-		Destroy(gameObject);
-	}
+    private void HandleHit(Collider targetCollider)
+    {
+        _hasHit = true;
+        CancelInvoke(nameof(CleanupSelf));
+
+        HealthSystem health = targetCollider.GetComponentInParent<HealthSystem>();
+        if (health != null && health.CurrentHealth > 0f)
+        {
+            health.TakeDamage(_damage);
+        }
+
+        if (_impactVfxPrefab != null)
+        {
+            GameObject spark = Instantiate(_impactVfxPrefab, transform.position, Quaternion.identity);
+            Destroy(spark, _vfxLifeTime);
+        }
+
+        CleanupSelf();
+    }
+
+    private void CleanupSelf()
+    {
+        ParticleSystem[] particles = GetComponentsInChildren<ParticleSystem>();
+        foreach (var ps in particles)
+        {
+            ps.transform.SetParent(null);
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+            Destroy(ps.gameObject, _trailFadeTime);
+        }
+
+        Destroy(gameObject);
+    }
 }
