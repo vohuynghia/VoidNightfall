@@ -56,7 +56,8 @@ public class PlayerCombat : MonoBehaviour
 	private void UpdateMouseAimPoint()
 	{
 		Ray ray = _camera.ScreenPointToRay(Input.mousePosition);
-		Plane groundPlane = new Plane(Vector3.up, new Vector3(0, transform.position.y, 0));
+		float aimHeight = _gunPoint != null ? _gunPoint.position.y : transform.position.y;
+		Plane groundPlane = new Plane(Vector3.up, new Vector3(0, aimHeight, 0));
 
 		if (groundPlane.Raycast(ray, out float enter))
 		{
@@ -106,17 +107,23 @@ public class PlayerCombat : MonoBehaviour
 		if (Time.time < _nextMeleeTime) return;
 		_nextMeleeTime = Time.time + _meleeCooldown;
 
+		Vector3 aim = _mouseAimPoint - transform.position;
+		aim.y = 0;
+		if (TryGetComponent<PlasmaSword>(out var sword)) sword.Play(aim);
+
 		Collider[] hits = Physics.OverlapSphere(transform.position, _meleeRange, _enemyLayer, QueryTriggerInteraction.Collide);
 		var damaged = new System.Collections.Generic.HashSet<HealthSystem>();
 
 		foreach (var hit in hits)
 		{
+			Vector3 toEnemy = hit.transform.position - transform.position;
+			toEnemy.y = 0;
+			if (Vector3.Angle(aim, toEnemy) > 60f) continue; // chỉ chém trong cung 120°
+
 			HealthSystem health = hit.GetComponentInParent<HealthSystem>();
 			if (health != null && health.CurrentHealth > 0f && damaged.Add(health))
 				health.TakeDamage(_meleeDamage);
 		}
-
-		Debug.Log($"Chém: {hits.Length} collider, {damaged.Count} quái mất máu");
 	}
 
 	bool IsPointerOverUI()

@@ -11,6 +11,8 @@ public class Projectile : MonoBehaviour
     [SerializeField] private float _vfxLifeTime = 0.5f;
     [SerializeField] private float _trailFadeTime = 0.4f;
     [SerializeField] private float _maxLifeTime = 3f;
+    [SerializeField] private LayerMask _enemyLayer;
+    [SerializeField] private float _hitDepth = 3f; // dò xuống dưới viên đạn
 
     private float _speed;
     private float _damage;
@@ -37,25 +39,22 @@ public class Projectile : MonoBehaviour
         if (_hasHit) return;
 
         float step = _speed * Time.deltaTime;
+        Vector3 top = transform.position;
+        Vector3 bottom = top + Vector3.down * _hitDepth;
 
-        // Raycast chống đạn bay nhanh xuyên qua Collider của Enemy
-        if (Physics.Raycast(transform.position, _direction, out RaycastHit hit, step, ~0, QueryTriggerInteraction.Collide))
+        // Quái đã nằm ngay trong vùng đạn
+        Collider[] inside = Physics.OverlapCapsule(top, bottom, 0.3f, _enemyLayer, QueryTriggerInteraction.Collide);
+        if (inside.Length > 0) { HandleHit(inside[0]); return; }
+
+        // Quái nằm trên đường bay của frame này
+        if (Physics.CapsuleCast(top, bottom, 0.3f, _direction, out RaycastHit hit, step, _enemyLayer, QueryTriggerInteraction.Collide))
         {
-            if (hit.collider.CompareTag(_targetTag))
-            {
-                transform.position = hit.point;
-                HandleHit(hit.collider);
-                return;
-            }
+            transform.position += _direction * hit.distance;
+            HandleHit(hit.collider);
+            return;
         }
 
         transform.position += _direction * step;
-    }
-
-    private void OnTriggerEnter(Collider other)
-    {
-        if (_hasHit || !other.CompareTag(_targetTag)) return;
-        HandleHit(other);
     }
 
     private void HandleHit(Collider targetCollider)
