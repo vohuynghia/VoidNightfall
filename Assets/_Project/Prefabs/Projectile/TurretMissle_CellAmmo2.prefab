@@ -95,8 +95,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc307977f75c1c8419e3466bc003819f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TurretProjectile
-  _impactVfxPrefab: {fileID: 0}
-  _vfxLifeTime: 1.5
+  _impactVfxPrefab: {fileID: 7482984955872365992, guid: 689937f4baa5f9243982d62d07bebe10, type: 3}
+  _vfxLifeTime: 6
   _maxLifeTime: 4
   _trailFadeTime: 2
   _arcHeightRatio: 0.3
@@ -105,6 +105,8 @@ MonoBehaviour:
   _groundLayer:
     serializedVersion: 2
     m_Bits: 64
+  _homingStrength: 3.5
+  _stopHomingAtT: 0.85
 --- !u!1001 &5476597130687128246
 PrefabInstance:
   m_ObjectHideFlags: 0

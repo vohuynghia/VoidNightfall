@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 246cfd9a8ceb2a54583d769e4e00b4f8, type: 3}
   m_Name: TD_LongRange
   m_EditorClassIdentifier: Assembly-CSharp::TurretData
-  WeaponType: 0
-  AmmoType: 1
+  WeaponType: 1
+  AmmoType: 2
   AmmoPerShot: 1
   DetectionRange: 38
-  FireRate: 2.8
+  FireRate: 3.7
   BulletSpeed: 16
   BulletDamage: 230
   ExplosionRadius: 5

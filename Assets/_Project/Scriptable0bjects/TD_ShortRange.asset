@@ -12,8 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 246cfd9a8ceb2a54583d769e4e00b4f8, type: 3}
   m_Name: TD_ShortRange
   m_EditorClassIdentifier: Assembly-CSharp::TurretData
-  DetectionRange: 15
-  FireRate: 1
-  BulletSpeed: 20
+  WeaponType: 0
+  AmmoType: 1
+  AmmoPerShot: 1
+  DetectionRange: 14
+  FireRate: 0.25
+  BulletSpeed: 35
   BulletDamage: 15
-  RotateSpeed: 10
+  ExplosionRadius: 4
+  FlameConeAngle: 35
+  RotateSpeed: 12

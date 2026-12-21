@@ -1,6 +1,8 @@
 ﻿using System.Collections;
 using UnityEngine;
 
+[DefaultExecutionOrder(1000)] // chạy LateUpdate sau CameraFollow
+
 public class CameraShake : MonoBehaviour
 {
 	public static CameraShake Instance { get; private set; }
