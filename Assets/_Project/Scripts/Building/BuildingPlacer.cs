@@ -668,10 +668,12 @@ public class BuildingPlacer : MonoBehaviour
 			lifecycle.SetActiveInstantly();
 
 		GridManager.Instance.PlaceAreaOnGrid(gridPos, obj, data, effW, effH);
-	if (obj.TryGetComponent<WallConnector>(out var wall))
-	{
-		wall.UpdateConnectionAndNeighbors();
-	}
+
+		if (obj.TryGetComponent<WallConnector>(out var wall))
+		{
+			wall.UpdateConnectionAndNeighbors();
+		}
+
 		ClearPreview();
 	}
 

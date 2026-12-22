@@ -694,4 +694,6 @@ MonoBehaviour:
   _armEast: {fileID: 3319145903249316662}
   _armSouth: {fileID: 661768520385234731}
   _armWest: {fileID: 7107799934055631019}
-  _standaloneVisual: {fileID: 0}
+  _flipNorthSouth: 1
+  _flipEastWest: 1
+  _lockWorldRotation: 1

@@ -1,26 +1,32 @@
 using UnityEngine;
 
 /// <summary>
-/// T? ??ng n?i t??ng theo 4 h??ng (B?c, ?ông, Nam, Tây) d?a trên GridManager.
-/// H? tr? ?? 5 tr?ng thái: ??ng l?, Th?ng, Góc vuông (L), Ngã ba (T), Ngã t? (+).
+/// T? ??ng n?i t??ng mô-?un theo 4 h??ng (B?c, ?ông, Nam, Tây) d?a trên GridManager.
+/// Ch? s? d?ng b? t??ng mô-?un m?i (CenterPillar + 4 nhánh).
 /// </summary>
 public class WallConnector : MonoBehaviour
 {
-	[Header("Visual Parts")]
-	[SerializeField] private GameObject _centerPillar; // C?t tr? ? tâm ô (luôn b?t ho?c b?t khi giao nhau)
-	[SerializeField] private GameObject _armNorth;     // ?o?n n?i h??ng +Z
-	[SerializeField] private GameObject _armEast;      // ?o?n n?i h??ng +X
-	[SerializeField] private GameObject _armSouth;     // ?o?n n?i h??ng -Z
-	[SerializeField] private GameObject _armWest;      // ?o?n n?i h??ng -X
+	[Header("Visual Parts (Modular Wall)")]
+	[SerializeField] private GameObject _centerPillar;
+	[SerializeField] private GameObject _armNorth; // +Z (World)
+	[SerializeField] private GameObject _armEast;  // +X (World)
+	[SerializeField] private GameObject _armSouth; // -Z (World)
+	[SerializeField] private GameObject _armWest;  // -X (World)
 
-	[Header("Optional: Mesh g?c khi ??ng l?")]
-	[SerializeField] private GameObject _standaloneVisual; // N?u mu?n dùng SM_DefenseWall g?c khi ??ng 1 mình
+	[Header("Fix h??ng t? Blender sang Unity")]
+	[SerializeField] private bool _flipNorthSouth = false; // Tích n?u B?c/Nam b? ng??c
+	[SerializeField] private bool _flipEastWest = false;   // Tích n?u ?ông/Tây b? ng??c
+	[SerializeField] private bool _lockWorldRotation = true; // Gi? t??ng luôn th?ng theo tr?c l??i
 
 	private PlacedBuildingInfo _info;
 
 	private void Awake()
 	{
 		_info = GetComponent<PlacedBuildingInfo>();
+		if (_lockWorldRotation)
+		{
+			transform.rotation = Quaternion.identity;
+		}
 	}
 
 	private void Start()
@@ -36,14 +42,17 @@ public class WallConnector : MonoBehaviour
 		if (_info == null) _info = GetComponent<PlacedBuildingInfo>();
 		if (_info == null || GridManager.Instance == null) return;
 
-		UpdateConnection();
+		if (_lockWorldRotation)
+		{
+			transform.rotation = Quaternion.identity;
+		}
 
-		// C?p nh?t l?i 4 ô xung quanh
+		UpdateConnection();
 		NotifyNeighborsAt(_info.GridPosition);
 	}
 
 	/// <summary>
-	/// Ch? c?p nh?t hình dáng c?a riêng ô t??ng này d?a trên 4 h??ng xung quanh.
+	/// Ch? c?p nh?t hình dáng c?a riêng ô t??ng này d?a trên 4 ô xung quanh trong GridManager.
 	/// </summary>
 	public void UpdateConnection()
 	{
@@ -57,23 +66,20 @@ public class WallConnector : MonoBehaviour
 		bool hasSouth = HasWallAt(pos + new Vector3Int(0, 0, -1));
 		bool hasWest = HasWallAt(pos + new Vector3Int(-1, 0, 0));
 
-		int connectionCount = (hasNorth ? 1 : 0) + (hasEast ? 1 : 0) + (hasSouth ? 1 : 0) + (hasWest ? 1 : 0);
-
-		// N?u có g?n _standaloneVisual thì ch? hi?n khi ??ng l? (0 k?t n?i)
-		if (_standaloneVisual != null)
+		if (_flipNorthSouth)
 		{
-			bool isStandalone = connectionCount == 0;
-			_standaloneVisual.SetActive(isStandalone);
-
-			if (_centerPillar != null) _centerPillar.SetActive(!isStandalone);
-			if (_armNorth != null) _armNorth.SetActive(!isStandalone && hasNorth);
-			if (_armEast != null) _armEast.SetActive(!isStandalone && hasEast);
-			if (_armSouth != null) _armSouth.SetActive(!isStandalone && hasSouth);
-			if (_armWest != null) _armWest.SetActive(!isStandalone && hasWest);
-			return;
+			bool temp = hasNorth;
+			hasNorth = hasSouth;
+			hasSouth = temp;
 		}
 
-		// M?c ??nh: luôn b?t tr? tâm, b?t/t?t 4 nhánh t??ng ?ng
+		if (_flipEastWest)
+		{
+			bool temp = hasEast;
+			hasEast = hasWest;
+			hasWest = temp;
+		}
+
 		if (_centerPillar != null) _centerPillar.SetActive(true);
 		if (_armNorth != null) _armNorth.SetActive(hasNorth);
 		if (_armEast != null) _armEast.SetActive(hasEast);
@@ -90,11 +96,10 @@ public class WallConnector : MonoBehaviour
 		return cell.PlacedObject.GetComponent<WallConnector>() != null;
 	}
 
-	/// <summary>
-	/// G?i hàm này sau khi ??t, xóa, bán ho?c di chuy?n 1 t??ng t?i gridPos.
-	/// </summary>
 	public static void NotifyNeighborsAt(Vector3Int gridPos)
 	{
+		if (GridManager.Instance == null) return;
+
 		Vector3Int[] offsets =
 		{
 			new Vector3Int(0, 0, 1),
