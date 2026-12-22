@@ -56,6 +56,11 @@ public class BuildingPlacer : MonoBehaviour
 		return data != null && data.Prefab != null && data.Prefab.GetComponent<WallConnector>() != null;
 	}
 
+	private bool IsGateBuilding(BuildingData data)
+	{
+		return data != null && data.Prefab != null && data.Prefab.GetComponent<WallGate>() != null;
+	}
+
 	// Dữ liệu quét sửa chữa
 	private GameObject _repairGridVisualInstance;
 	private List<PlacedBuildingInfo> _buildingsInRepairArea = new List<PlacedBuildingInfo>();
@@ -429,7 +434,7 @@ public class BuildingPlacer : MonoBehaviour
 		}
 	}
 
-	void TryPlaceNewBuilding()
+		void TryPlaceNewBuilding()
 	{
 		Vector3Int gridPos = GetGridPositionFromMouse();
 		if (gridPos == Vector3Int.one * -999 || _selectedBuilding == null) return;
@@ -438,11 +443,25 @@ public class BuildingPlacer : MonoBehaviour
 		int effH = GetEffectiveHeight(_selectedBuilding);
 		Vector3 centerWorldPos = GetBuildingCenterWorldPos(gridPos, effW, effH);
 
-		if (!GridManager.Instance.CanPlaceArea(gridPos, effW, effH) || !IsValidDepositCondition(centerWorldPos, effW, effH))
+		bool isGate = IsGateBuilding(_selectedBuilding);
+		bool areaValid = isGate
+			? CanPlaceGateAt(gridPos, effW, effH)
+			: GridManager.Instance.CanPlaceArea(gridPos, effW, effH);
+
+		if (!areaValid || !IsValidDepositCondition(centerWorldPos, effW, effH))
 			return;
 
 		if (!ResourceManager.Instance.SpendMultiple(_selectedBuilding.GetCosts()))
 			return;
+
+		if (isGate)
+		{
+			for (int x = 0; x < effW; x++)
+			{
+				for (int z = 0; z < effH; z++)
+					RemoveExistingWallAt(new Vector3Int(gridPos.x + x, 0, gridPos.z + z));
+			}
+		}
 
 		SpawnBuildingAt(gridPos, _selectedBuilding, true);
 
@@ -453,7 +472,7 @@ public class BuildingPlacer : MonoBehaviour
 		});
 
 		SpawnPreview(_selectedBuilding);
-	}
+}
 
 	public void EnterMoveMode()
 	{
@@ -722,7 +741,9 @@ public class BuildingPlacer : MonoBehaviour
 
 		bool hasResources = (_mode == PlacementMode.Moving) || HasEnoughResourcesForSelected();
 		bool validDeposit = IsValidDepositCondition(centerWorldPos, effW, effH);
-		bool areaFree = GridManager.Instance.CanPlaceArea(gridPos, effW, effH);
+		bool areaFree = IsGateBuilding(_selectedBuilding)
+			? CanPlaceGateAt(gridPos, effW, effH)
+			: GridManager.Instance.CanPlaceArea(gridPos, effW, effH);
 		bool canPlace = areaFree && validDeposit && hasResources;
 
 		SetPreviewColor(canPlace);
@@ -831,6 +852,48 @@ public class BuildingPlacer : MonoBehaviour
 		}
 
 		return true;
+	}
+
+	/// <summary>
+	/// Cửa được phép đặt lên ô trống HOẶC ô đang có Wall thường (không đè lên cửa khác hoặc nhà khác).
+	/// </summary>
+	private bool CanPlaceGateAt(Vector3Int gridPos, int effW, int effH)
+	{
+		for (int x = 0; x < effW; x++)
+		{
+			for (int z = 0; z < effH; z++)
+			{
+				var cell = GridManager.Instance.GetCell(new Vector3Int(gridPos.x + x, 0, gridPos.z + z));
+				if (cell == null) return false;
+				if (!cell.IsOccupied) continue;
+
+				// Cho phép thay thế nếu ô đó là WallConnector nhưng KHÔNG phải WallGate
+				if (cell.PlacedObject != null &&
+					cell.PlacedObject.GetComponent<WallConnector>() != null &&
+					cell.PlacedObject.GetComponent<WallGate>() == null)
+				{
+					continue;
+				}
+
+				return false;
+			}
+		}
+		return true;
+	}
+
+	private void RemoveExistingWallAt(Vector3Int gridPos)
+	{
+		var cell = GridManager.Instance.GetCell(gridPos);
+		if (cell != null && cell.IsOccupied && cell.PlacedObject != null)
+		{
+			if (cell.PlacedObject.GetComponent<WallConnector>() != null &&
+				cell.PlacedObject.GetComponent<WallGate>() == null)
+			{
+				GameObject oldWall = cell.PlacedObject;
+				GridManager.Instance.RemoveFromGrid(gridPos);
+				Destroy(oldWall);
+			}
+		}
 	}
 
 	Vector3 GetBuildingCenterWorldPos(Vector3Int originGridPos, int effectiveWidth, int effectiveHeight)
