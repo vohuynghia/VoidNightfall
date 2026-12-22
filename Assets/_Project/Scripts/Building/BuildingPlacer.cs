@@ -58,7 +58,7 @@ public class BuildingPlacer : MonoBehaviour
 
 	private bool IsGateBuilding(BuildingData data)
 	{
-		return data != null && data.Prefab != null && data.Prefab.GetComponent<WallGate>() != null;
+		return data != null && data.Prefab != null && data.Prefab.GetComponentInChildren<WallGate>(true) != null;
 	}
 
 	// Dữ liệu quét sửa chữa
@@ -870,7 +870,7 @@ public class BuildingPlacer : MonoBehaviour
 				// Cho phép thay thế nếu ô đó là WallConnector nhưng KHÔNG phải WallGate
 				if (cell.PlacedObject != null &&
 					cell.PlacedObject.GetComponent<WallConnector>() != null &&
-					cell.PlacedObject.GetComponent<WallGate>() == null)
+					cell.PlacedObject.GetComponentInChildren<WallGate>(true) == null)
 				{
 					continue;
 				}
@@ -887,7 +887,7 @@ public class BuildingPlacer : MonoBehaviour
 		if (cell != null && cell.IsOccupied && cell.PlacedObject != null)
 		{
 			if (cell.PlacedObject.GetComponent<WallConnector>() != null &&
-				cell.PlacedObject.GetComponent<WallGate>() == null)
+				cell.PlacedObject.GetComponentInChildren<WallGate>(true) == null)
 			{
 				GameObject oldWall = cell.PlacedObject;
 				GridManager.Instance.RemoveFromGrid(gridPos);
