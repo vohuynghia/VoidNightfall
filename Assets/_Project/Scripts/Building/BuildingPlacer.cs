@@ -47,6 +47,14 @@ public class BuildingPlacer : MonoBehaviour
 	private PlacedBuildingInfo _movingBuildingInfo;
 	private bool _isHoldingMovedBuilding = false;
 	private PlacedBuildingInfo _hoveredBuilding;
+	
+	// Hỗ trợ kéo thả tường
+	private Vector3Int _lastDragGridPos = Vector3Int.one * -999;
+
+	private bool IsWallBuilding(BuildingData data)
+	{
+		return data != null && data.Prefab != null && data.Prefab.GetComponent<WallConnector>() != null;
+	}
 
 	// Dữ liệu quét sửa chữa
 	private GameObject _repairGridVisualInstance;
@@ -372,8 +380,35 @@ public class BuildingPlacer : MonoBehaviour
 		UpdatePreviewPosition();
 		bool pointerOverUI = IsPointerOverUI();
 
-		if (Input.GetMouseButtonDown(0) && !pointerOverUI)
-			TryPlaceNewBuilding();
+		if (!pointerOverUI)
+		{
+			if (IsWallBuilding(_selectedBuilding))
+			{
+				if (Input.GetMouseButtonDown(0))
+				{
+					_lastDragGridPos = Vector3Int.one * -999;
+				}
+
+				if (Input.GetMouseButton(0))
+				{
+					Vector3Int currentGridPos = GetGridPositionFromMouse();
+					if (currentGridPos != Vector3Int.one * -999 && currentGridPos != _lastDragGridPos)
+					{
+						_lastDragGridPos = currentGridPos;
+						TryPlaceNewBuilding();
+					}
+				}
+
+				if (Input.GetMouseButtonUp(0))
+				{
+					_lastDragGridPos = Vector3Int.one * -999;
+				}
+			}
+			else if (Input.GetMouseButtonDown(0))
+			{
+				TryPlaceNewBuilding();
+			}
+		}
 
 		if (Input.GetMouseButtonDown(1) || Input.GetKeyDown(KeyCode.Escape))
 			ExitMode();
@@ -472,6 +507,7 @@ public class BuildingPlacer : MonoBehaviour
 		// Xóa đúng kích thước vùng ô đã xoay của công trình cũ
 		GridManager.Instance.RemoveAreaFromGrid(info.GridPosition, info.EffectiveWidth, info.EffectiveHeight);
 		Destroy(info.gameObject);
+		WallConnector.NotifyNeighborsAt(info.GridPosition);
 
 		SpawnPreview(_selectedBuilding);
 	}
@@ -541,6 +577,7 @@ public class BuildingPlacer : MonoBehaviour
 		ClearHoverHighlight();
 		GridManager.Instance.RemoveAreaFromGrid(gridPos, effW, effH);
 		Destroy(info.gameObject);
+		WallConnector.NotifyNeighborsAt(gridPos);
 
 		foreach (var kvp in data.GetCosts())
 		{
@@ -631,6 +668,10 @@ public class BuildingPlacer : MonoBehaviour
 			lifecycle.SetActiveInstantly();
 
 		GridManager.Instance.PlaceAreaOnGrid(gridPos, obj, data, effW, effH);
+	if (obj.TryGetComponent<WallConnector>(out var wall))
+	{
+		wall.UpdateConnectionAndNeighbors();
+	}
 		ClearPreview();
 	}
 

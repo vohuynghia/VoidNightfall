@@ -22,7 +22,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a87056bb183818c44b5e39b0880984f0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 36.11373
+      value: 35.22
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a87056bb183818c44b5e39b0880984f0, type: 3}
       propertyPath: m_LocalPosition.y
@@ -63,6 +63,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: a87056bb183818c44b5e39b0880984f0, type: 3}
       propertyPath: m_Name
       value: MainBase_CommandCenter
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: a87056bb183818c44b5e39b0880984f0, type: 3}
+      propertyPath: m_TagString
+      value: Building
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -126,7 +130,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 3.6031303, y: 3.067929, z: 3.8257492}
+  m_Size: {x: 3, y: 3, z: 3}
   m_Center: {x: 0, y: 1.5110356, z: 0.11130941}
 --- !u!114 &9202582488353904438
 MonoBehaviour:
@@ -155,11 +159,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00ab9bffc4aa6b049be61ffa6910d255, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuildingLifecycle
-  _hologramMaterial: {fileID: 2100000, guid: b9c69fd760a3bcb43b1ad006e043bd8b, type: 2}
+  _constructionShader: {fileID: 0}
+  _hologramColor: {r: 0.06, g: 0.68, b: 1, a: 0.25}
+  _scanlineColor: {r: 0.15, g: 0.95, b: 1, a: 1}
+  _scaffoldSteelColor: {r: 0.22, g: 0.25, b: 0.29, a: 1}
   _ruinedColor: {r: 0.2, g: 0.2, b: 0.2, a: 1}
   _ruinedFireVfxPrefab: {fileID: 0}
   _noPowerPrefab: {fileID: 0}
-  _iconHeightOffset: 2.5
+  _topUiPadding: 0.85
   _startActive: 0
 --- !u!114 &6691858512998909014
 MonoBehaviour:

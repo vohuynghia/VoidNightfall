@@ -111,7 +111,7 @@ GameObject:
   - component: {fileID: -361968452554960175}
   m_Layer: 0
   m_Name: ShortRangeTurret
-  m_TagString: Untagged
+  m_TagString: Building
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
